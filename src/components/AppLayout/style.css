@@ -1,0 +1,160 @@
+.app-layout {
+  min-height: 100vh;
+}
+
+/* ===== 侧边栏 ===== */
+.app-sider {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.app-logo {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.app-logo-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #9254de 0%, #5b8def 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.app-menu {
+  border-inline-end: none !important;
+}
+
+.app-menu .ant-menu-item,
+.app-menu .ant-menu-submenu-title {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.app-menu .ant-menu-item:hover,
+.app-menu .ant-menu-submenu-title:hover {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.app-menu .ant-menu-item-selected,
+.app-menu .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  background-color: #2f6bff !important;
+  color: #fff !important;
+}
+
+.app-sider-footer {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  right: 20px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== 顶部 Header ===== */
+.app-header {
+  background: #fff;
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  z-index: 10;
+  position: sticky;
+  top: 0;
+  line-height: normal;
+}
+
+.app-header-trigger {
+  font-size: 18px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.app-header-breadcrumb {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.app-header-breadcrumb a {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.app-header-breadcrumb .ant-breadcrumb-item:last-child span {
+  color: rgba(0, 0, 0, 0.88);
+  font-weight: 500;
+}
+
+.app-header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.app-home-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.app-home-icon:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.app-username {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.app-avatar {
+  background: linear-gradient(135deg, #9254de, #5b8def);
+  flex-shrink: 0;
+}
+
+/* ===== 内容区 ===== */
+.app-content {
+  background: #f5f7fb;
+  padding: 16px 24px 40px;
+  min-height: calc(100vh - 56px);
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    padding: 12px;
+  }
+  .app-username {
+    display: none;
+  }
+}
