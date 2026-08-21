@@ -377,8 +377,7 @@ export default function MediaDetail() {
         supabase.from('media_logs').select('*').order('id', { ascending: true }),
       ])
       if (cancelled) return
-      if (a) setAuditLogData(a as AuditLogItem[])
-      if (m) setMediaLogData(m as MediaLogItem[])
+      if (m && m.length) setMediaLogData(m as MediaLogItem[])
       setLogLoading(false)
     }
     loadLogs()
@@ -763,43 +762,33 @@ export default function MediaDetail() {
 // 审核操作日志
 type AuditLogItem = {
   id: string
-  bundle_id: string
-  video_id: string
   user_id: string
   changed_to: string
   created_at: string
 }
 
 const AUDIT_LOG_COLUMNS = [
-  { title: 'bundle_id', dataIndex: 'bundle_id', key: 'bundle_id' },
-  { title: 'video_id', dataIndex: 'video_id', key: 'video_id' },
   { title: 'user_id', dataIndex: 'user_id', key: 'user_id' },
-  { title: 'changed_to', dataIndex: 'changed_to', key: 'changed_to' },
-  { title: 'created_at', dataIndex: 'created_at', key: 'created_at' },
+  { title: '改变情况', dataIndex: 'changed_to', key: 'changed_to', onCell: () => ({ style: { whiteSpace: 'pre-line' } }) },
+  { title: '操作时间', dataIndex: 'created_at', key: 'created_at' },
 ]
 
 const AUDIT_LOG_MOCK: AuditLogItem[] = [
   {
     id: '1',
-    bundle_id: 'AM917268',
-    video_id: 'V738291',
     user_id: 'tcl_Dan',
-    changed_to: '审核结果：安全 → 敏感',
+    changed_to: '审核结果：安全 → 敏感\n分发建议：未出 → 限制分发\n审核标签：安全 → 未成年违禁',
     created_at: '2026-07-28 14:32',
   },
   {
     id: '2',
-    bundle_id: 'AM917268',
-    video_id: 'V738292',
     user_id: 'annie',
     changed_to: '审核状态：未审核 → 已审核',
     created_at: '2026-07-28 16:05',
   },
   {
     id: '3',
-    bundle_id: 'AM917268',
-    video_id: 'V738293',
-    user_id: 'tcl_Dan',
+    user_id: 'Amy',
     changed_to: '分发建议：未出 → 建议分发',
     created_at: '2026-07-30 09:18',
   },
@@ -816,8 +805,8 @@ type MediaLogItem = {
 }
 
 const MEDIA_LOG_COLUMNS = [
-  { title: 'bundle_id', dataIndex: 'bundle_id', key: 'bundle_id' },
   { title: 'video_id', dataIndex: 'video_id', key: 'video_id' },
+  { title: 'bundle_id', dataIndex: 'bundle_id', key: 'bundle_id' },
   { title: 'user_id', dataIndex: 'user_id', key: 'user_id' },
   { title: '改变情况', dataIndex: 'changed_to', key: 'changed_to' },
   { title: '操作时间', dataIndex: 'created_at', key: 'created_at' },
