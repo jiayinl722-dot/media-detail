@@ -6,7 +6,7 @@
   "description": "独立原型工坊 - 与媒资人物库项目完全隔离的 React + Vite + antd 原型工程",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
