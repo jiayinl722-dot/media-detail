@@ -11,7 +11,7 @@ import './index.css'
 dayjs.locale('zh-cn')
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
-  state = { error: null }
+  state: { error: Error | null } = { error: null }
   static getDerivedStateFromError(error: Error) {
     return { error }
   }
@@ -19,12 +19,14 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
     console.error('[ErrorBoundary]', error, info)
   }
   render() {
-    if (this.state.error) {
+    const { error } = this.state
+    if (error) {
       return (
         <div style={{ padding: 24, fontFamily: 'sans-serif' }}>
           <h2>页面渲染出错</h2>
-          <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 4, overflow: 'auto' }}>
-            {this.state.error.toString()}\n{this.state.error.stack}
+          <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 4, overflow: 'auto', whiteSpace: 'pre-wrap' }}>
+            {error.toString()}
+            {error.stack ? `\n${error.stack}` : ''}
           </pre>
         </div>
       )
