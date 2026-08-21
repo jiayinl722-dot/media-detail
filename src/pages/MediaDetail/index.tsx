@@ -368,7 +368,7 @@ export default function MediaDetail() {
   const [logLoading, setLogLoading] = useState(false)
 
   useEffect(() => {
-    if (!SUPABASE_READY) return
+    if (!SUPABASE_READY || !supabase) return
     let cancelled = false
     const loadLogs = async () => {
       setLogLoading(true)
