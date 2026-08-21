@@ -2,11 +2,34 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>原型工坊 · Prototype Studio</title>
+    <script>
+      window.__errInfo = '';
+      window.onerror = function(msg, url, line, col, err) {
+        window.__errInfo += 'ERROR: ' + msg + ' @ ' + url + ':' + line + ':' + col + '\n' + (err && err.stack ? err.stack : '') + '\n\n';
+        showErr();
+      };
+      window.onunhandledrejection = function(e) {
+        window.__errInfo += 'UNHANDLED: ' + (e.reason && e.reason.stack ? e.reason.stack : String(e.reason)) + '\n\n';
+        showErr();
+      };
+      function showErr() {
+        var el = document.getElementById('top-error');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'top-error';
+          el.style.cssText = 'padding:20px;background:#fff0f0;color:#a00;font-family:monospace;white-space:pre-wrap;word-break:break-all;';
+          document.body.appendChild(el);
+        }
+        el.textContent = window.__errInfo;
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <div id="load-status" style="padding:20px;color:#666;">正在加载...</div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
