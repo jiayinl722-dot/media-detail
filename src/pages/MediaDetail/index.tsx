@@ -369,12 +369,13 @@ export default function MediaDetail() {
 
   useEffect(() => {
     if (!SUPABASE_READY || !supabase) return
+    const client = supabase
     let cancelled = false
     const loadLogs = async () => {
       setLogLoading(true)
       const [{ data: a }, { data: m }] = await Promise.all([
-        supabase.from('audit_logs').select('*').order('id', { ascending: true }),
-        supabase.from('media_logs').select('*').order('id', { ascending: true }),
+        client.from('audit_logs').select('*').order('id', { ascending: true }),
+        client.from('media_logs').select('*').order('id', { ascending: true }),
       ])
       if (cancelled) return
       if (m && m.length) setMediaLogData(m as MediaLogItem[])
