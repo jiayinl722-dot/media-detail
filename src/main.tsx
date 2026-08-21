@@ -1,3 +1,4 @@
+import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import { ConfigProvider, App as AntdApp } from 'antd'
@@ -8,6 +9,29 @@ import App from './App'
 import './index.css'
 
 dayjs.locale('zh-cn')
+
+class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null }
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('[ErrorBoundary]', error, info)
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div style={{ padding: 24, fontFamily: 'sans-serif' }}>
+          <h2>页面渲染出错</h2>
+          <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 4, overflow: 'auto' }}>
+            {this.state.error.toString()}\n{this.state.error.stack}
+          </pre>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
 
 const theme = {
   token: {
@@ -40,11 +64,13 @@ window.addEventListener('error', (event) => {
 })
 
 createRoot(document.getElementById('root')!).render(
-  <HashRouter>
-    <ConfigProvider locale={zhCN} theme={theme}>
-      <AntdApp>
-        <App />
-      </AntdApp>
-    </ConfigProvider>
-  </HashRouter>,
+  <ErrorBoundary>
+    <HashRouter>
+      <ConfigProvider locale={zhCN} theme={theme}>
+        <AntdApp>
+          <App />
+        </AntdApp>
+      </ConfigProvider>
+    </HashRouter>
+  </ErrorBoundary>,
 )
