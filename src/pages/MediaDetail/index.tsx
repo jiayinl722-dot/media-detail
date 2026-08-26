@@ -373,12 +373,10 @@ export default function MediaDetail() {
     let cancelled = false
     const loadLogs = async () => {
       setLogLoading(true)
-      const [{ data: a }, { data: m }] = await Promise.all([
+      const [{ data: a }] = await Promise.all([
         client.from('audit_logs').select('*').order('id', { ascending: true }),
-        client.from('media_logs').select('*').order('id', { ascending: true }),
       ])
       if (cancelled) return
-      if (m && m.length) setMediaLogData(m as MediaLogItem[])
       setLogLoading(false)
     }
     loadLogs()
@@ -803,8 +801,6 @@ const AUDIT_LOG_MOCK: AuditLogItem[] = [
 // 媒资操作日志
 type MediaLogItem = {
   id: string
-  bundle_id: string
-  video_id: string
   user_id: string
   changed_to: string
   reason: string
@@ -812,19 +808,15 @@ type MediaLogItem = {
 }
 
 const MEDIA_LOG_COLUMNS = [
-  { title: 'video_id', dataIndex: 'video_id', key: 'video_id' },
-  { title: 'bundle_id', dataIndex: 'bundle_id', key: 'bundle_id' },
-  { title: 'user_id', dataIndex: 'user_id', key: 'user_id' },
+  { title: '修改人', dataIndex: 'user_id', key: 'user_id' },
   { title: '改变情况', dataIndex: 'changed_to', key: 'changed_to', onCell: () => ({ style: { whiteSpace: 'pre-line' } }) },
-  { title: '修改原因', dataIndex: 'reason', key: 'reason' },
+  { title: '改变原因', dataIndex: 'reason', key: 'reason' },
   { title: '操作时间', dataIndex: 'created_at', key: 'created_at' },
 ]
 
 const MEDIA_LOG_MOCK: MediaLogItem[] = [
   {
     id: '1',
-    bundle_id: 'AM917268',
-    video_id: 'V738291',
     user_id: 'tcl_Dan',
     changed_to: '媒资状态：上线 → 下线',
     reason: '版权方通知下线',
@@ -832,29 +824,16 @@ const MEDIA_LOG_MOCK: MediaLogItem[] = [
   },
   {
     id: '2',
-    bundle_id: 'AM917268',
-    video_id: 'V738292',
     user_id: 'annie',
     changed_to: '媒资状态：下线 → 上线',
     reason: '运营人工复核上线',
     created_at: '2026-07-28 16:05',
   },
   {
-    id: '3',
-    bundle_id: 'AM917268',
-    video_id: 'V738293',
-    user_id: 'tcl_Dan',
-    changed_to: '媒资状态：上线 → 不可用',
-    reason: '内容异常自动封禁',
-    created_at: '2026-07-30 09:18',
-  },
-  {
     id: '4',
-    bundle_id: 'AM917268',
-    video_id: 'V738294',
     user_id: 'michael',
     changed_to: '原锚点：第一季第六集 → 现锚点：第二季第四集',
-    reason: '用户反馈锚点错误修正',
+    reason: '锚点集已被删除',
     created_at: '2026-08-26 11:20',
   },
 ]
