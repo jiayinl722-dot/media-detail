@@ -765,12 +765,14 @@ type AuditLogItem = {
   id: string
   user_id: string
   changed_to: string
+  reason: string
   created_at: string
 }
 
 const AUDIT_LOG_COLUMNS = [
   { title: 'user_id', dataIndex: 'user_id', key: 'user_id' },
   { title: '改变情况', dataIndex: 'changed_to', key: 'changed_to', onCell: () => ({ style: { whiteSpace: 'pre-line' } }) },
+  { title: '修改原因', dataIndex: 'reason', key: 'reason' },
   { title: '操作时间', dataIndex: 'created_at', key: 'created_at' },
 ]
 
@@ -779,18 +781,21 @@ const AUDIT_LOG_MOCK: AuditLogItem[] = [
     id: '1',
     user_id: 'tcl_Dan',
     changed_to: '审核结果：安全 → 敏感\n分发建议：未出 → 限制分发\n审核标签：安全 → 未成年违禁',
+    reason: '审核平台结果同步',
     created_at: '2026-07-28 14:32',
   },
   {
     id: '2',
     user_id: 'annie',
     changed_to: '审核状态：未审核 → 已审核',
+    reason: '运营人工复核修改',
     created_at: '2026-07-28 16:05',
   },
   {
     id: '3',
     user_id: 'Amy',
     changed_to: '分发建议：未出 → 建议分发',
+    reason: '系统批量策略更新',
     created_at: '2026-07-30 09:18',
   },
 ]
@@ -802,6 +807,7 @@ type MediaLogItem = {
   video_id: string
   user_id: string
   changed_to: string
+  reason: string
   created_at: string
 }
 
@@ -809,7 +815,8 @@ const MEDIA_LOG_COLUMNS = [
   { title: 'video_id', dataIndex: 'video_id', key: 'video_id' },
   { title: 'bundle_id', dataIndex: 'bundle_id', key: 'bundle_id' },
   { title: 'user_id', dataIndex: 'user_id', key: 'user_id' },
-  { title: '改变情况', dataIndex: 'changed_to', key: 'changed_to' },
+  { title: '改变情况', dataIndex: 'changed_to', key: 'changed_to', onCell: () => ({ style: { whiteSpace: 'pre-line' } }) },
+  { title: '修改原因', dataIndex: 'reason', key: 'reason' },
   { title: '操作时间', dataIndex: 'created_at', key: 'created_at' },
 ]
 
@@ -820,6 +827,7 @@ const MEDIA_LOG_MOCK: MediaLogItem[] = [
     video_id: 'V738291',
     user_id: 'tcl_Dan',
     changed_to: '媒资状态：上线 → 下线',
+    reason: '版权方通知下线',
     created_at: '2026-07-28 14:32',
   },
   {
@@ -828,6 +836,7 @@ const MEDIA_LOG_MOCK: MediaLogItem[] = [
     video_id: 'V738292',
     user_id: 'annie',
     changed_to: '媒资状态：下线 → 上线',
+    reason: '运营人工复核上线',
     created_at: '2026-07-28 16:05',
   },
   {
@@ -836,6 +845,16 @@ const MEDIA_LOG_MOCK: MediaLogItem[] = [
     video_id: 'V738293',
     user_id: 'tcl_Dan',
     changed_to: '媒资状态：上线 → 不可用',
+    reason: '内容异常自动封禁',
     created_at: '2026-07-30 09:18',
+  },
+  {
+    id: '4',
+    bundle_id: 'AM917268',
+    video_id: 'V738294',
+    user_id: 'michael',
+    changed_to: '原锚点：第一季第六集 → 现锚点：第二季第四集',
+    reason: '用户反馈锚点错误修正',
+    created_at: '2026-08-26 11:20',
   },
 ]
